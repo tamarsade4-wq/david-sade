@@ -8,12 +8,25 @@ import { works, portrait } from '../data/portfolio.js';
 import { tattoos, piercings, posts } from '../data/services.js';
 import { wa, business } from '../data/site.js';
 import home from '../content/pages/home.json';
+import { faqSchema } from '../data/faq.js';
+const faq = `<h2>שאלות נפוצות על הסטודיו לקעקועים</h2>
+<h3>במה מתמחה הסטודיו לקעקועים של דוד שדה?</h3>
+<p>דוד מקעקע מעל עשור, ועיקר העבודה שלו הוא <a href="/tattoos/realism">קעקוע ריאליסטי</a> בשחור-אפור: פורטרטים, <a href="/tattoos/memorial">קעקוע לזכר</a> ו<a href="/tattoos/cover-up">כיסוי קעקוע ישן</a>. כל קעקוע מתחיל בסקיצה שמעוצבת במיוחד בשבילכם.</p>
+<h3>צריך להגיע עם רעיון מוכן?</h3>
+<p>לא. מספיק כיוון כללי ותמונת השראה. את הסקיצה דוד מעצב, ומשנים אותה עד שזה מרגיש נכון. אם זה הקעקוע הראשון שלכם, כדאי לקרוא קודם את המדריך ל<a href="/blog/first-tattoo">קעקוע ראשון</a>.</p>
+<h3>איפה נמצא הסטודיו?</h3>
+<p>בעומר, צמוד לבאר שבע. מגיעים רק בתיאום מראש, ואת הכתובת המדויקת שולחים כשקובעים תור. פרטים על <a href="/tattoo-beer-sheva">קעקועים בבאר שבע</a>, ולמי שמגיע מרחוק יש עמוד <a href="/visit">מגיעים מרחוק</a>.</p>
+<h3>אפשר ללמוד לקעקע אצל דוד?</h3>
+<p>כן, ב<a href="/private-lessons">לימוד פרטני</a> אחד על אחד, ולא בקורס קבוצתי. ההבדלים מוסברים במאמר <a href="/blog/tattoo-course-or-private-lessons">קורס קעקועים או לימוד פרטני</a>.</p>
+<h3>עושים בסטודיו גם פירסינג?</h3>
+<p>כן, עם תכשיטי טיטניום. כל הפרטים בעמוד <a href="/piercing-beer-sheva">פירסינג באר שבע</a>. עד גיל 16 צריך הסכמת הורים.</p>`;
 const featured = tattoos.filter((t) => t.featured);
 const topPiercing = piercings.filter((p) => ['helix', 'nose', 'septum', 'daith'].includes(p.slug));
 const latest = posts.slice(0, 3);
 ---
 <Base title="סטודיו לקעקועים ופירסינג ליד באר שבע | דוד שדה"
-  description="דוד שדה, מקעקע מעל עשור: סטודיו פרטי לקעקועים ופירסינג ליד באר שבע. ריאליזם שחור-אפור, קאברים, וייעוץ וסקיצה אישית לכל קעקוע.">
+  description="דוד שדה, מקעקע מעל עשור: סטודיו פרטי לקעקועים ופירסינג ליד באר שבע. ריאליזם שחור-אפור, קאברים, וייעוץ וסקיצה אישית לכל קעקוע."
+  schema={faqSchema(faq)}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
@@ -75,11 +88,11 @@ const latest = posts.slice(0, 3);
 
   <section class="block">
     <div class="wrap">
-      <h2>איך זה עובד</h2>
+      <h2>איך עובדים בסטודיו לקעקועים</h2>
       <ol class="steps">
         <li class="reveal"><strong>שולחים רעיון</strong>בוואטסאפ, עם תמונת השראה, גודל ומקום בגוף.</li>
         <li class="reveal"><strong>ייעוץ וסקיצה</strong>דוד מעצב סקיצה אישית, ומשנים עד שזה מרגיש נכון.</li>
-        <li class="reveal"><strong>הקעקוע</strong>בסטודיו פרטי ושקט, עם אספרסו ומים קרים.</li>
+        <li class="reveal"><strong>הקעקוע</strong>בסטודיו שקט, עם אספרסו ומים קרים.</li>
         <li class="reveal"><strong>אחרי</strong>הוראות טיפול, ומענה לשאלות בזמן ההחלמה.</li>
       </ol>
       <p><a href="/tattoos/consultation">עוד על הייעוץ והסקיצה ‹</a></p>
@@ -116,6 +129,10 @@ const latest = posts.slice(0, 3);
         ))}
       </ul>
     </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap narrow prose" set:html={faq} />
   </section>
 
   <div class="wrap"><Cta /></div>
