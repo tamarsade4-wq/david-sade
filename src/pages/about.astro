@@ -3,6 +3,8 @@ import Page from '../layouts/Page.astro';
 import { business } from '../data/site.js';
 import { portrait } from '../data/portfolio.js';
 import about from '../content/pages/about.json';
+import Reviews from '../components/Reviews.astro';
+import reviews from '../content/settings/reviews.json';
 const site = Astro.site.href.replace(/\/$/, '');
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': site + '/about#david',
@@ -27,8 +29,10 @@ const person = {
       <div><dt>סוג הסטודיו</dt><dd>סטודיו פרטי ושקט, בלי קהל מסביב</dd></div>
       {business.hours && <div><dt>שעות</dt><dd>{business.hours}</dd></div>}
       <div><dt>יצירת קשר</dt><dd>וואטסאפ או טלפון: {business.phoneDisplay}</dd></div>
+      {reviews.rating && reviews.count && <div><dt>ביקורות</dt><dd>{reviews.rating} מתוך 5 בגוגל, לפי {reviews.count} ביקורות{reviews.asOf ? ` (${reviews.asOf})` : ''}</dd></div>}
       <div><dt>כתבו עלינו</dt><dd><a href="/press">באר שבע נט, 2021 ו-2023</a></dd></div>
     </dl>
   </section>
   <Fragment set:html={about.body} />
+  <Reviews title="ביקורות על דוד שדה" limit={4} />
 </Page>
