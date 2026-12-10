@@ -3,6 +3,8 @@ import Page from '../layouts/Page.astro';
 import { business } from '../data/site.js';
 import { portrait } from '../data/portfolio.js';
 import about from '../content/pages/about.json';
+import Reviews from '../components/Reviews.astro';
+import reviews from '../content/settings/reviews.json';
 const site = Astro.site.href.replace(/\/$/, '');
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', '@id': site + '/about#david',
@@ -12,7 +14,7 @@ const person = {
 };
 ---
 <Page title="דוד שדה – מקעקע ריאליזם וקאברים" metaTitle="אודות דוד שדה | מקעקע ריאליזם שחור-אפור"
-  description="דוד שדה מקעקע מעל עשור ומתמחה בריאליזם שחור-אפור ובקאברים. הסיפור שלו, איך הוא עובד, והסטודיו הפרטי בעומר."
+  description="דוד שדה מקעקע מעל עשור ומתמחה בריאליזם שחור-אפור ובקאברים. הסיפור שלו, איך הוא עובד, והסטודיו הפרטי ליד באר שבע."
   crumbs={[{ label: 'אודות', href: '/about' }]} schema={[person]}>
   <figure class="about-photo">
     <img src={`/images/${portrait.file}`} alt={portrait.alt} width={portrait.w} height={portrait.h} loading="eager" decoding="async" />
@@ -27,8 +29,10 @@ const person = {
       <div><dt>סוג הסטודיו</dt><dd>סטודיו פרטי ושקט, בלי קהל מסביב</dd></div>
       {business.hours && <div><dt>שעות</dt><dd>{business.hours}</dd></div>}
       <div><dt>יצירת קשר</dt><dd>וואטסאפ או טלפון: {business.phoneDisplay}</dd></div>
+      {reviews.rating && reviews.count && <div><dt>ביקורות</dt><dd>{reviews.rating} מתוך 5 בגוגל, לפי {reviews.count} ביקורות{reviews.asOf ? ` (${reviews.asOf})` : ''}</dd></div>}
       <div><dt>כתבו עלינו</dt><dd><a href="/press">באר שבע נט, 2021 ו-2023</a></dd></div>
     </dl>
   </section>
   <Fragment set:html={about.body} />
+  <Reviews title="ביקורות על דוד שדה" limit={4} />
 </Page>
