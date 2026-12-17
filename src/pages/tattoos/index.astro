@@ -6,22 +6,22 @@ import { tattooGrouped } from '../../data/nav.js';
 const groups = tattooGrouped();
 const site = Astro.site.href.replace(/\/$/, '');
 const collection = {
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'קעקועים באזור באר שבע', url: site + '/tattoos', inLanguage: 'he',
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'סוגי קעקועים בסטודיו של דוד שדה', url: site + '/tattoos', inLanguage: 'he',
   about: { '@id': site + '/#business' },
 };
 ---
-<Base title="קעקועים באזור באר שבע | דוד שדה"
+<Base title="סוגי קעקועים: ריאליזם, קאברים, קו דק ושרוולים | דוד שדה"
   description="כל סוגי הקעקועים אצל דוד שדה: ריאליזם שחור-אפור, קאברים, קו דק, שרוולים והנצחה. סטודיו פרטי ליד באר שבע."
   crumbs={[{ label: 'קעקועים', href: '/tattoos' }]} schema={[collection]}
   waText="היי דוד, אני מעוניין/ת בקעקוע ואשמח לייעוץ">
   <div class="wrap">
     <header class="page-head">
       <p class="eyebrow">שירותי הסטודיו</p>
-      <h1>קעקועים באזור באר שבע</h1>
+      <h1>סוגי הקעקועים בסטודיו</h1>
       <p class="lead">ההתמחות של דוד שדה היא <a href="/tattoos/realism">ריאליזם בשחור-אפור</a> ו<a href="/tattoos/cover-up">קאברים לקעקועים ישנים</a>. כל קעקוע מתחיל בשיחה ו<a href="/tattoos/consultation">בסקיצה אישית</a>.</p>
       <div class="btn-row">
         <a class="btn btn-ghost" href="/portfolio">לתיק העבודות</a>
-        <a class="btn btn-ghost" href="/tattoo-beer-sheva">מקעקע בבאר שבע</a>
+        <a class="btn btn-ghost" href="/tattoo-beer-sheva">קעקועים בבאר שבע</a>
       </div>
     </header>
     {groups.map((g) => (

@@ -52,14 +52,21 @@ export function buildNav() {
   return [
     {
       label: 'קעקועים', href: '/tattoos', match: ['/tattoos'],
-      groups: tg.map((g) => ({ title: g.title, links: g.items.map((s) => ({ href: `/tattoos/${s.slug}`, label: label(tattooShort, s) })) })),
+      // העמוד המקומי נכנס לעמודה האחרונה ("להתחיל"), כדי לא להוסיף עמודה שישית לתפריט הרחב.
+      groups: tg.map((g, i) => ({
+        title: g.title,
+        links: [
+          ...g.items.map((s) => ({ href: `/tattoos/${s.slug}`, label: label(tattooShort, s) })),
+          ...(i === tg.length - 1 ? [{ href: '/tattoo-beer-sheva', label: 'קעקועים בבאר שבע' }] : []),
+        ],
+      })),
     },
     {
       label: 'פירסינג', href: '/piercing', match: ['/piercing'],
       groups: piercingGroups.map((g) => ({
         title: g.title,
         links: piercings.filter((p) => p.group === g.key).map((s) => ({ href: `/piercing/${s.slug}`, label: label(piercingShort, s) })),
-      })).filter((g) => g.links.length),
+      })).filter((g) => g.links.length).concat([{ title: 'באזור', links: [{ href: '/piercing-beer-sheva', label: 'פירסינג בבאר שבע' }] }]),
     },
     { label: 'תיק עבודות', href: '/portfolio', match: ['/portfolio'] },
     { label: 'לימוד פרטני', href: '/private-lessons', match: ['/private-lessons'] },
