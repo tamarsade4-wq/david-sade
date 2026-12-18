@@ -1,0 +1,31 @@
+---
+// "5.0 מתוך 5 בגוגל, לפי 141 ביקורות (חודש)". הטקסט ההתחלתי מ-reviews.json,
+// ומתעדכן מ-/api/google-reviews רק כשהשורה נכנסת למסך. אם אין תשובה, הטקסט נשאר כמו שהוא.
+import data from '../content/settings/reviews.json';
+---
+<span data-google-rating><strong data-rating>{data.rating}</strong> מתוך 5 ב<span data-source>גוגל</span>, לפי <span data-count>{data.count}</span> ביקורות<span data-asof>{data.asOf ? ` (${data.asOf})` : ''}</span></span>
+<script>
+  const els = [...document.querySelectorAll<HTMLElement>('[data-google-rating]')];
+  const update = async () => {
+    try {
+      const r = await fetch('/api/google-reviews');
+      if (r.status !== 200) return;
+      const { rating, count } = await r.json();
+      if (!rating || !count) return;
+      for (const el of els) {
+        el.querySelector('[data-rating]')!.textContent = rating;
+        el.querySelector('[data-count]')!.textContent = String(count);
+        el.querySelector('[data-source]')!.textContent = '-Google Maps';
+        el.querySelector('[data-asof]')!.textContent = '';
+      }
+    } catch {}
+  };
+  if (els.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      update();
+    });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
