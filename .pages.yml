@@ -242,7 +242,7 @@ content:
     format: json
     fields:
       - { name: rating, label: הדירוג בגוגל (למשל 5.0), type: string }
-      - { name: count, label: מספר הביקורות בגוגל, type: string }
+      - { name: count, label: מספר הביקורות בגוגל (גיבוי. כשהחיבור לגוגל פעיל המספר באתר מתעדכן לבד), type: string }
       - { name: asOf, label: נכון לחודש (למשל נובמבר 2026), type: string }
       - name: reviews
         label: הביקורות שמוצגות באתר. גוררים כדי לשנות סדר
