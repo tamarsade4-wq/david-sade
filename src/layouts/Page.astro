@@ -7,7 +7,9 @@ const { title, metaTitle, description, crumbs, eyebrow, html, cta = true, waText
 
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const plain = ['/about', '/404', '/terms', '/privacy', '/accessibility', '/sketch'].includes(path);
-const useWork = path.startsWith('/blog') || path === '/tattoo-beer-sheva';
+// מאמרי פירסינג: תמונת דוד בסטודיו (כמו עמודי הפירסינג), כי אין בתיק העבודות תמונות פירסינג.
+const piercingPosts = ['/blog/ear-piercing-types', '/blog/first-piercing', '/blog/forward-vs-low-helix', '/blog/helix-without-piercing', '/blog/nose-or-septum', '/blog/piercing-for-men', '/blog/piercing-healing-time'];
+const useWork = (path.startsWith('/blog') && !piercingPosts.includes(path)) || path === '/tattoo-beer-sheva';
 const ctaByPath = {
   '/blog/new-tattoo-care': ['יש שאלה על ההחלמה?', 'שלחו הודעה בוואטסאפ, ואם צריך גם תמונה של האזור.'],
   '/blog/tattoo-and-sun': ['יש שאלה על ההחלמה?', 'שלחו הודעה בוואטסאפ, ואם צריך גם תמונה של האזור.'],
